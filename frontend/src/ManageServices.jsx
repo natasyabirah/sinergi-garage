@@ -51,7 +51,7 @@ export default function ManageServices() {
         <p>Atur katalog, harga, durasi dan ketersediaan layanan.</p></div><button onClick={() => { setForm({ ...blank }); setError(''); setMessage(''); }}>+ Tambah Layanan</button></div>{message && <p className="notice success">{message}</p>}{error && <p className="notice error">{error}</p>}{form && <form className="panel stack" onSubmit={save}>
         <div className="split">
         <h3>{form.id ? 'Edit layanan' : 'Tambah layanan'}</h3><button type="button" className="link" onClick={() => setForm(null)}>Tutup ×</button></div>
-        <label>Nama layanan<input name="nama" value={form.nama} onChange={update} required/></label>
+        <label>Nama layanan<input name="nama" value={form.nama} onChange={update} required maxLength={150}/></label>
         <div className="fields">
         <label>Kategori<select name="kategori" value={form.kategori} onChange={update}>{['Servis', 'Custom', 'Powder Coating'].map(x => <option key={x}>{x}</option>)}</select></label>
         <label>Kendaraan<select name="jenis_kendaraan" value={form.jenis_kendaraan} onChange={update}>{['Mobil', 'Motor', 'Motor & Mobil'].map(x => <option key={x}>{x}</option>)}</select></label></div>
