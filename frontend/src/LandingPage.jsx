@@ -49,7 +49,12 @@ export default function LandingPage({ onLogin, onBooking }) {
         <div>
         <div className="eyebrow">03 / VISIT US</div>
         <h2>LET'S TALK.</h2>
-        <p>Banyuwangi, Jawa Timur<br />Senin–Sabtu · 08.00–16.30 WIB<br />Minggu tutup</p></div>
+        <p>
+  Banyuwangi, Jawa Timur<br />
+  Senin–Sabtu · 08.00–16.30 WIB<br />
+  Jumat istirahat 11.00–13.00 WIB<br />
+  Minggu tutup
+</p></div>
         <div className="contact-links"><a href={MAP} target="_blank" rel="noreferrer">Google Maps <span>↗</span></a><a href={WA} target="_blank" rel="noreferrer">WhatsApp · 0812-1935-3234 <span>↗</span></a><a href={IG} target="_blank" rel="noreferrer">Instagram · @sinergi_garage <span>↗</span></a></div></section></main>
         <footer><Brand /><span>© Sinergi Garage · Proyek Pemrograman Web dan Mobile</span></footer></div>;
 }
