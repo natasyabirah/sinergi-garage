@@ -3,7 +3,7 @@ import { api } from './api.js';
 import { Brand } from './LandingPage.jsx';
 export default function Auth({ mode, setPage, onLogin }) {
     const register = mode === 'register';
-    const [form, setForm] = useState({ nama: '', email: '', no_telepon: '', password: '' }), [error, setError] = useState(''), [message, setMessage] = useState(''), [busy, setBusy] = useState(false);
+    const [form, setForm] = useState({ nama: '', email: '', no_telepon: '', password: '' }), [error, setError] = useState(''), [message, setMessage] = useState(''), [busy, setBusy] = useState(false),[show, setShow] = useState(false)
     function update(e) { setForm({ ...form, [e.target.name]: e.target.value }); }
     function switchMode() { setError(''); setMessage(''); setPage(register ? 'login' : 'register'); }
     async function submit(e) { e.preventDefault(); setBusy(true); setError(''); setMessage(''); try {
@@ -35,6 +35,8 @@ export default function Auth({ mode, setPage, onLogin }) {
         <p>{register ? 'Daftar untuk membuat reservasi.' : 'Masuk ke akun pelanggan atau admin.'}</p>{error && <p className="notice error">{error}</p>}{message && <p className="notice success">{message}</p>}{register && <>
         <label>Nama lengkap<input name="nama" value={form.nama} onChange={update} required maxLength={100}/></label>
         <label>Nomor telepon<input name="no_telepon" type="tel" value={form.no_telepon} onChange={update} required/></label></>}<label>Email<input name="email" type="email" value={form.email} onChange={update} required autoComplete="email"/></label>
-        <label>Password<input name="password" type="password" value={form.password} onChange={update} minLength={register ? 8 : undefined} required autoComplete={register ? 'new-password' : 'current-password'}/></label>{register && <small>Minimal 8 karakter.</small>}<button disabled={busy} type="submit">{busy ? 'Memproses...' : register ? 'Daftar' : 'Masuk'}</button>
+        <label>Password<input name="password" type={show ? 'text' : 'password'} value={form.password} onChange={update} minLength={register ? 8 : undefined} required autoComplete={register ? 'new-password' : 'current-password'}/></label>{register && <small>Minimal 8 karakter.</small>}<label style={{ flexDirection: 'row', alignItems: 'center' }}>
+  <input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)}/> Tampilkan password
+</label><button disabled={busy} type="submit">{busy ? 'Memproses...' : register ? 'Daftar' : 'Masuk'}</button>
         <p>{register ? 'Sudah punya akun?' : 'Belum punya akun?'} <button type="button" className="link" onClick={switchMode}>{register ? 'Masuk' : 'Daftar sekarang'}</button></p></form></section></main>;
 }
