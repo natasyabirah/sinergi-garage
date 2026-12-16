@@ -28,7 +28,7 @@ function StatusForm({ booking, onSave, onClose }) {
         <div className="fields">
         <label>Status<select value={status} onChange={e => setStatus(e.target.value)}>{nextStatuses(booking.status).map(s => <option key={s}>{s}</option>)}</select></label>
         <label>Estimasi durasi terbaru (menit, opsional)<input type="number" min="1" step="1" placeholder={String(booking.estimasi_durasi_awal)} value={duration} onChange={e => setDuration(e.target.value)}/></label></div>
-        <label>Catatan untuk pelanggan (opsional)<textarea rows="2" value={note} onChange={e => setNote(e.target.value)}/></label>{error && <p className="notice error">{error}</p>}<button disabled={busy} type="submit">{busy ? 'Menyimpan...' : 'Simpan Perubahan'}</button></form>;
+        <label>Catatan untuk pelanggan (opsional)<textarea rows="2" maxLength={1000} value={note} onChange={e => setNote(e.target.value)}/></label>{error && <p className="notice error">{error}</p>}<button disabled={busy} type="submit">{busy ? 'Menyimpan...' : 'Simpan Perubahan'}</button></form>;
 }
 function Customers() {
     const [items, setItems] = useState([]), [query, setQuery] = useState(''), [error, setError] = useState(''), [loading, setLoading] = useState(true);
