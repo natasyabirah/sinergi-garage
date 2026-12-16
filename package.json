@@ -1,0 +1,1 @@
+{"name":"sinergi-garage","private":true,"scripts":{"install:all":"npm install --prefix backend && npm install --prefix frontend","backend":"npm --prefix backend start","frontend":"npm --prefix frontend run dev","build":"npm --prefix frontend run build","test":"node --test backend/database.test.mjs"},"engines":{"node":">=22.13.0"}}
