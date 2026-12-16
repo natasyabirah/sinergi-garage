@@ -62,7 +62,7 @@ export default function BookingForm({ user, booking = null, chosen = [], onDone,
         <div className="fields">
         <label>Merek dan model<input name="model_kendaraan" placeholder="Contoh: Honda Civic" required value={form.model_kendaraan} onChange={update}/></label>
         <label>Nomor polisi<input name="nomor_polisi" placeholder="Contoh: P 1234 AB" required value={form.nomor_polisi} onChange={update}/></label></div>
-        <label>Keluhan / catatan (opsional)<textarea name="catatan" rows="3" value={form.catatan} onChange={update}/></label>{!admin && <p className="muted">Pelanggan: {user.nama} · {user.no_telepon}</p>}</section></div>
+        <label>Keluhan / catatan (opsional)<textarea name="catatan" rows="3" maxLength={1000} value={form.catatan} onChange={update}/></label>{!admin && <p className="muted">Pelanggan: {user.nama} · {user.no_telepon}</p>}</section></div>
   <aside className="panel summary">
         <div className="eyebrow">BOOKING SUMMARY</div>
         <h3>Ringkasan</h3>{picked.length ? picked.map(s => <div className="summary-row" key={s.id}><span>{s.nama}</span><b>{rupiah(s.harga)}</b></div>) : <p className="muted">Belum ada layanan dipilih.</p>}<div className="total"><small>Estimasi biaya</small><strong>{rupiah(total)}</strong><small>Estimasi durasi</small><strong>{durasi(time)}</strong></div>
