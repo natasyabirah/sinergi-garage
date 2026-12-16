@@ -55,7 +55,7 @@ export default function ManageServices() {
         <div className="fields">
         <label>Kategori<select name="kategori" value={form.kategori} onChange={update}>{['Servis', 'Custom', 'Powder Coating'].map(x => <option key={x}>{x}</option>)}</select></label>
         <label>Kendaraan<select name="jenis_kendaraan" value={form.jenis_kendaraan} onChange={update}>{['Mobil', 'Motor', 'Motor & Mobil'].map(x => <option key={x}>{x}</option>)}</select></label></div>
-        <label>Deskripsi<textarea name="deskripsi" rows="3" required value={form.deskripsi} onChange={update}/></label>
+        <label>Deskripsi<textarea name="deskripsi" rows="3" maxLength={1000} required value={form.deskripsi} onChange={update}/></label>
         <div className="fields">
         <label>Harga (Rp)<input name="harga" type="number" min="1" step="1" required value={form.harga} onChange={update}/></label>
         <label>Durasi (menit)<input name="durasi_menit" type="number" min="1" step="1" required value={form.durasi_menit} onChange={update}/></label></div><button disabled={busy} type="submit">{busy ? 'Menyimpan...' : 'Simpan Layanan'}</button></form>}<div className="panel table-panel">
