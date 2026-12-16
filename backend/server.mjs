@@ -27,7 +27,7 @@ function requireAdmin(req, res, next) { if (req.user.role !== 'admin')
     return fail(res, 'Akses khusus admin.', 403); next(); }
 app.post('/api/register', (req, res) => {
     const nama = clean(req.body.nama), email = clean(req.body.email).toLowerCase(), tel = clean(req.body.no_telepon), password = req.body.password;
-    if (!nama || nama.length > 100 || !/^\S+@\S+\.\S+$/.test(email) || email.length > 150 || !/^\+?[\d\s-]{8,20}$/.test(tel) || tel.replace(/\D/g, '').length < 8 || typeof password !== 'string' || password.length < 8 || password.length > 128)
+    if (nama.length < 3|| nama.length > 100 || !/^\S+@\S+\.\S+$/.test(email) || email.length > 150 || !/^\+?[\d\s-]{8,20}$/.test(tel) || tel.replace(/\D/g, '').length < 8 || typeof password !== 'string' || password.length < 8 || password.length > 128)
         return fail(res, 'Isi nama, email, nomor telepon valid, dan password 8–128 karakter.');
     if (db.prepare('SELECT id FROM users WHERE email=?').get(email))
         return fail(res, 'Email sudah terdaftar.', 409);

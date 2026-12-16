@@ -33,7 +33,7 @@ export default function Auth({ mode, setPage, onLogin }) {
         <div className="eyebrow">SINERGI GARAGE / ACCOUNT</div>
         <h2>{register ? 'BUAT AKUN' : 'SELAMAT DATANG'}</h2>
         <p>{register ? 'Daftar untuk membuat reservasi.' : 'Masuk ke akun pelanggan atau admin.'}</p>{error && <p className="notice error">{error}</p>}{message && <p className="notice success">{message}</p>}{register && <>
-        <label>Nama lengkap<input name="nama" value={form.nama} onChange={update} required maxLength={100}/></label>
+        <label>Nama lengkap<input name="nama" value={form.nama} onChange={update} required minLength={3} maxLength={100}/></label>
         <label>Nomor telepon<input name="no_telepon" type="tel" value={form.no_telepon} onChange={update} required/></label></>}<label>Email<input name="email" type="email" value={form.email} onChange={update} required autoComplete="email"/></label>
         <label>Password<input name="password" type={show ? 'text' : 'password'} value={form.password} onChange={update} minLength={register ? 8 : undefined} required autoComplete={register ? 'new-password' : 'current-password'}/></label>{register && <small>Minimal 8 karakter.</small>}<label style={{ flexDirection: 'row', alignItems: 'center' }}>
   <input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)}/> Tampilkan password
