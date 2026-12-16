@@ -27,6 +27,13 @@ test('delapan layanan, akun admin hash, dan data bertahan setelah restart', () =
 });
 test('password benar dan salah', () => { const hash = hashPassword('password-demo'); assert(verifyPassword('password-demo', hash)); assert(!verifyPassword('salah', hash)); });
 test('jadwal WIB: Minggu, jam lewat, jam di luar dropdown, tanggal tidak valid', () => { const now = Date.parse('2026-12-16T10:15:00+07:00'); assert.equal(validateSchedule('2026-12-16', '10:30', now), ''); assert(validateSchedule('2026-12-16', '10:00', now)); assert(validateSchedule('2026-12-20', '09:00', now)); assert(validateSchedule('2026-12-17', '16:30', now)); assert(validateSchedule('2026-02-31', '09:00', now)); });
+test('jeda Jumat 11.00-13.00 ditolak, jam lain tetap boleh', () => {
+  const now = Date.parse('2026-12-16T10:15:00+07:00');
+  assert(validateSchedule('2026-12-18', '11:30', now));
+  assert(validateSchedule('2026-12-18', '12:30', now));
+  assert.equal(validateSchedule('2026-12-18', '13:00', now), '');
+  assert.equal(validateSchedule('2026-12-18', '10:30', now), '');
+});
 test('batas 3 jam inklusif, status, dan perubahan status', () => { let b = { tanggal: '2026-12-16', jam: '13:00', status: 'Dikonfirmasi' }; assert(canCustomerChange(b, Date.parse('2026-12-16T10:00:00+07:00'))); assert(!canCustomerChange(b, Date.parse('2026-12-16T10:01:00+07:00'))); assert(!canCustomerChange({ ...b, status: 'Selesai' }, 0)); assert(validTransition('Dikonfirmasi', 'Dalam Pengerjaan')); assert(!validTransition('Selesai', 'Dikonfirmasi')); });
 test('foreign key, harga snapshot, larangan hapus layanan, cascade detail', () => { const db = openDatabase(':memory:'); try {
     const r = db.prepare(`INSERT INTO booking (nama_pelanggan,no_telepon,jenis_kendaraan,model_kendaraan,nomor_polisi,tanggal,jam) VALUES (?,?,?,?,?,?,?)`).run('Tes', '081234567890', 'Mobil', 'Civic', 'P 1234 AB', '2026-12-18', '09:00');
